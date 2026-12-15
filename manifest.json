@@ -1,0 +1,10 @@
+{
+  "name": "ХУЛИГАН AI",
+  "short_name": "ХУЛИГАН",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0d11",
+  "theme_color": "#0c0d11",
+  "lang": "ru",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

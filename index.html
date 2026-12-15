@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0c0d11">
+<title>ХУЛИГАН AI</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css?v=1">
+<script>
+  try { var t = localStorage.getItem('hooligan.theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="scrim"></div>
+
+  <aside id="sidebar" aria-label="История чатов">
+    <div class="side-head">
+      <div class="brand"><span class="mark">Х</span><span>ХУЛИГАН AI</span></div>
+      <button id="closeSide" class="icon-btn only-mobile" aria-label="Закрыть панель" data-icon="close"></button>
+    </div>
+    <button id="newChat" class="primary"><span data-icon="plus"></span>Новый чат</button>
+    <nav id="chatList" aria-label="Список чатов"></nav>
+    <div class="side-foot">
+      <button id="openSettings" class="ghost grow"><span data-icon="sliders"></span>Характер</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Сменить тему"></button>
+      <button id="clearAll" class="icon-btn" aria-label="Удалить все чаты" data-icon="trash"></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="topbar">
+      <button id="burger" class="icon-btn" aria-label="Открыть историю чатов" data-icon="menu"></button>
+      <div id="chatTitle" class="title">ХУЛИГАН AI</div>
+      <button id="topSettings" class="icon-btn" aria-label="Настройки характера" data-icon="sliders"></button>
+    </header>
+    <div id="notice" hidden></div>
+    <section id="scroller"><div id="thread"></div></section>
+
+    <footer class="composer">
+      <div id="attach" class="attach"></div>
+      <div class="box">
+        <button id="attachBtn" class="icon-btn" aria-label="Прикрепить файл или картинку" data-icon="clip"></button>
+        <textarea id="input" rows="1" placeholder="Напиши что-нибудь. Я переживу." aria-label="Сообщение"></textarea>
+        <button id="send" class="send" aria-label="Отправить"></button>
+      </div>
+      <input type="file" id="file" hidden multiple accept="image/*,.txt,.md,.py,.js,.ts,.json,.csv,.html,.css,.xml,.yml,.yaml,.java,.kt,.c,.cpp,.h,.cs,.lua,.sql,.sh,.log,.ini,.toml">
+      <p class="hint">Картинки и текстовые файлы можно прикреплять. ИИ может ошибаться — проверяй важное.</p>
+    </footer>
+  </main>
+</div>
+
+<dialog id="settings">
+  <div class="dlg-head"><span>Характер ХУЛИГАНА</span><button class="icon-btn" id="closeSettings" aria-label="Закрыть" data-icon="close"></button></div>
+  <div class="dlg-body">
+    <div class="presets" id="presets"></div>
+    <div id="sliders"></div>
+    <label class="field-label">Длина ответов</label>
+    <div class="seg" id="verbosity">
+      <button type="button" data-v="brief">Кратко</button>
+      <button type="button" data-v="normal">Обычно</button>
+      <button type="button" data-v="detailed">Подробно</button>
+    </div>
+    <label class="field-label" for="custom">Свои пожелания</label>
+    <textarea id="custom" class="field" maxlength="1000" placeholder="Например: называй меня шефом и объясняй на примерах из гаража"></textarea>
+    <div class="dlg-foot">
+      <button class="ghost" id="resetPersona" type="button">Сбросить</button>
+      <button class="primary" id="saveSettings" type="button">Готово</button>
+    </div>
+    <p class="muted" style="margin:14px 0 0" id="modelInfo"></p>
+  </div>
+</dialog>
+
+<dialog id="authDlg">
+  <div class="dlg-head"><span>Нужен пароль</span></div>
+  <div class="dlg-body">
+    <p class="muted">Доступ к серверу защищён паролем (APP_PASSWORD в .env).</p>
+    <input id="authInput" class="field" type="password" autocomplete="current-password" placeholder="Пароль доступа">
+    <div class="dlg-foot">
+      <button class="ghost" id="authCancel" type="button">Отмена</button>
+      <button class="primary" id="authOk" type="button">Войти</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/static/md.js?v=1"></script>
+<script src="/static/app.js?v=1"></script>
+</body>
+</html>
